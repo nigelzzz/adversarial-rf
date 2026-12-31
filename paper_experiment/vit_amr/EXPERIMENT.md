@@ -142,7 +142,7 @@ The last log line is `best score <val_robust>; saved .../checkpoints/<name>.pt`.
 `awn_at_noise_rot` and its evaluation. Both use the committed names and overwrite the committed
 files.
 
-### 3.4 Smoke test (about 2 min)
+### 3.4 Smoke test (about 3.5 min)
 
 Checks the whole training path with a few batches and does not touch the committed weights:
 
@@ -157,7 +157,9 @@ rm checkpoints/smoke_*
 ```
 
 Each run ends with `best score ...; saved .../checkpoints/smoke_*.pt`. The accuracy is low after 20
-batches; this only checks that the pipeline runs.
+batches; this only checks that the pipeline runs. Measured in a fresh clone: `vit: 417611 parameters`,
+`awn: 124043 parameters`, one `epoch 1 ...` line and one `best score` line per run. Most of the time
+goes to `torch.compile` and to loading the data three times.
 
 ## 4. Evaluate the committed weights (no training)
 
@@ -168,7 +170,7 @@ attack). It prints one line per attack and writes `<out_dir>/<name><tag>.csv`.
 `--out_dir` defaults to `results`, which holds the committed results. Use another folder to check
 the numbers without overwriting them.
 
-### 4.1 Quick check: clean and PGD (about 3 min)
+### 4.1 Quick check: clean and PGD (about 4 min)
 
 ```bash
 for m in vit_st vit_at_noise vit_at_fixed awn_at_noise awn_at_noise_rot awn_at_fixed; do
@@ -197,7 +199,10 @@ Expected values (`none` / `akv2`, %, SNR 0..18 dB, n = 22000), from `comparison.
 | `awn_at_noise_rot` | 69.8 / 70.6 | 56.4 / 61.0 |
 | `awn_at_fixed` | 82.7 / 82.6 | 77.1 / 76.6 |
 
-Clean accuracy is deterministic. GPU attacks can differ by about 0.1 pp between runs and GPUs.
+In a fresh clone (torch 2.11.0+cu128, RTX 5060 Ti) all 14 values matched, and every
+(attack, defense, SNR, modulation) count in `results_check/*.csv` was identical to
+`results/*_main.csv`. On another GPU or torch version, attacked accuracy can differ by about
+0.1 pp; clean accuracy should not.
 
 ## 5. Full white-box evaluation (CW, PGD, APGD, EAD, Adaptive-K v2)
 
