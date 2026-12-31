@@ -1,4 +1,6 @@
 checkpoints/*.pt
+!checkpoints/vit_*.pt
+!checkpoints/awn_at_*.pt
 checkpoints/*.log
 __pycache__/
 checkpoints/*.err

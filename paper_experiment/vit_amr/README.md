@@ -17,7 +17,27 @@ Results: `results/comparison.md`.
     bash run_all.sh
     bash run_control.sh
 
-Model weights (`checkpoints/*.pt`) are not in git; training logs (`checkpoints/*.csv`) are.
+Training logs (`checkpoints/*.csv`) and the final weights below are in git. Pilot and SGD runs
+(`pilot_*.pt`, `sgd_*.pt`) and `*.log` / `*.err` are not.
+
+## Weights
+
+Load with `common.load_model(path)`: a dict with `arch`, `model_kw`, `state_dict`, `epoch`, `args`.
+All take `[batch, 2, 128]` IQ and return 11-class logits (AWN returns `(logit, regu)`).
+
+| file | model | training | use |
+|---|---|---|---|
+| `vit_st.pt` | ViT, 417.6K params | step 1 standard training (copy of `vit_st_rot.pt`, chosen by `run_all.sh`) | "ViT" column; init of step 2 |
+| `vit_st_rot.pt` | ViT | step 1, phase rotation | step-1 candidate |
+| `vit_st_norot.pt` | ViT | step 1, no rotation | ablation: rotation |
+| `vit_st_raw_rot.pt` | ViT without time/frequency features, 403.2K | step 1, rotation | ablation: features |
+| `vit_at_noise.pt` | ViT | step 2 AT, noise-adaptive budget | "ViT + AT noise" |
+| `vit_at_fixed.pt` | ViT | step 2 AT, fixed (min-max) budget | "ViT + AT fixed" |
+| `awn_at_noise.pt` | AWN, 124.0K | AT from `2016.10a_AWN.pkl`, noise-adaptive, no rotation | "AWN + AT noise (no rot)" |
+| `awn_at_noise_rot.pt` | AWN | same, with rotation (`run_control.sh`) | "AWN + AT noise (rot)" |
+| `awn_at_fixed.pt` | AWN | AT, fixed budget, rotation | "AWN + AT fixed" |
+
+The plain AWN column uses the repo's `checkpoint/2016.10a_AWN.pkl`.
 
 ## Differences from the paper
 
