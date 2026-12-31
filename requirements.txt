@@ -8,3 +8,4 @@ matplotlib
 pyyaml
 h5py
 scipy
+pandas

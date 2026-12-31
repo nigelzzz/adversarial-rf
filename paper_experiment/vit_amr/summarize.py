@@ -20,7 +20,7 @@ DEFENSES = {'none': 'no input defense', 'akv2': 'with Adaptive-K v2 (non-adaptiv
 
 
 def main():
-    res = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'results')
+    res = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, 'results')
     lines = ['# ViT vs AWN, white-box accuracy (%)', '',
              'Attacks are crafted on each evaluated model itself.', '']
     for tag, title in TITLES.items():

@@ -3,6 +3,10 @@
 Reimplementation from the paper text; the authors' repo contains data loaders only.
 Results: `results/comparison.md`.
 
+**Step-by-step instructions (environment, data, training, evaluation, expected numbers and times):
+[EXPERIMENT.md](EXPERIMENT.md).** It also shows how to evaluate the committed weights without
+training.
+
 | file | content |
 |---|---|
 | `model.py` | time/frequency features (Eq. 1-6), Conv1D embedding (7-9), adaptive PE (10-12), encoder |

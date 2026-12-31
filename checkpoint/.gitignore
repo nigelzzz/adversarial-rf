@@ -2,3 +2,5 @@
 *
 # Except this file
 !.gitignore
+# Pretrained AWN used by paper_experiment/vit_amr (AWN column, AT init)
+!2016.10a_AWN.pkl

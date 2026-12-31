@@ -64,13 +64,16 @@ def main():
     p.add_argument('--per_cell', type=int, default=200, help='Per (SNR, modulation); max 200')
     p.add_argument('--batch', type=int, default=512)
     p.add_argument('--tag', default='', help='Suffix of the output file, for parallel runs')
+    p.add_argument('--out_dir', default='results',
+                   help='Output folder, relative to this folder or absolute (default: results)')
     args = p.parse_args()
     attacks = args.attacks.split(',')
     if set(attacks) - set(ALL):
         p.error(f'unknown attacks: {set(attacks) - set(ALL)}')
     path = args.ckpt if os.path.isabs(args.ckpt) else os.path.join(HERE, args.ckpt)
     name = args.name or os.path.splitext(os.path.basename(path))[0]
-    os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
+    out_dir = args.out_dir if os.path.isabs(args.out_dir) else os.path.join(HERE, args.out_dir)
+    os.makedirs(out_dir, exist_ok=True)
     logger = get_logger()
     x_all, y_all, snr_all = load_split(logger)['test']
     model = load_model(path)
@@ -99,7 +102,7 @@ def main():
         logger.info(f'{name} {attack}: none {acc["none"]:.2f}  akv2 {acc["akv2"]:.2f} '
                     f'({time.time() - t0:.0f}s, n={len(sel)})')
         out = df.groupby(['attack', 'defense', 'snr', 'label']).correct.agg(['sum', 'count'])
-        out.to_csv(os.path.join(HERE, 'results', f'{name}{args.tag}.csv'))
+        out.to_csv(os.path.join(out_dir, f'{name}{args.tag}.csv'))
 
 
 if __name__ == '__main__':

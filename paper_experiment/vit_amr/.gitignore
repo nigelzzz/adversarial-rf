@@ -4,3 +4,4 @@ checkpoints/*.pt
 checkpoints/*.log
 __pycache__/
 checkpoints/*.err
+results_check/
